@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Readings in Philippine History — Taglish Reviewer & 150-Item Final Exam</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1e2430;
+    --muted: #5a6475;
+    --primary: #1d4ed8;
+    --primary-soft: #e8efff;
+    --accent: #0f766e;
+    --accent-soft: #e6f6f4;
+    --border: #e2e8f0;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 20px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .subtitle {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    transition: 0.15s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: #1e3a8a;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type="search"], select {
+    flex: 1 1 220px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+  }
+  .btn-sm {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sm:hover { background: #eef2f7; }
+  .pill-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    white-space: nowrap;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .topic-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .topic-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    color: #0f172a;
+  }
+  .topic-card p {
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+  }
+  .topic-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.92rem;
+  }
+  .topic-card li { margin-bottom: 5px; }
+  .takeaway {
+    margin-top: 10px;
+    background: var(--accent-soft);
+    color: #115e59;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .score-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .q-text {
+    font-weight: 600;
+    font-size: 0.97rem;
+    margin-bottom: 10px;
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 0.91rem;
+    cursor: pointer;
+    transition: 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: var(--primary-soft);
+    border-color: #93c5fd;
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: #86efac;
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: #fca5a5;
+    color: var(--bad);
+  }
+  .rationale {
+    display: none;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 0.87rem;
+    color: #334155;
+  }
+  .rationale.show { display: block; }
+  .hidden { display: none; }
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 20px 12px 32px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Readings in Philippine History — Complete Reviewer</h1>
+    <p class="subtitle">21 Topics in Casual Taglish (with All Guide Q&As Answered) + 150-Item Exam</p>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabRev" onclick="switchTab('rev')">Reviewer (21 Topics)</button>
+      <button class="tab-btn" id="tabQuiz" onclick="switchTab('quiz')">Final Exam (150 Items)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- REVIEWER SECTION -->
+  <section id="revSection">
+    <div class="controls">
+      <input type="search" id="revSearch" placeholder="Mag-search ng topic, keyword, o author (hal. Limasawa, Pigafetta, Syncretism)..." oninput="renderTopics()" />
+      <button class="btn-sm" onclick="document.getElementById('revSearch').value=''; activeTopicFilter='ALL'; renderTopics();">Reset</button>
+    </div>
+    <div class="pill-bar" id="topicPills"></div>
+    <div id="topicsContainer"></div>
+  </section>
+
+  <!-- QUIZ SECTION -->
+  <section id="quizSection" class="hidden">
+    <div class="score-bar">
+      <div>Score: <span id="scoreNum">0</span> / <span id="answeredNum">0</span> answered (150 total)</div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-sm" onclick="shuffleQuestions()">Shuffle</button>
+        <button class="btn-sm" onclick="resetQuiz()">Reset Exam</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="quizTopicFilter" onchange="renderQuiz()">
+        <option value="ALL">Lahat ng Topics (150 Items)</option>
+      </select>
+      <select id="quizModeFilter" onchange="renderQuiz()">
+        <option value="ALL">Show All Items</option>
+        <option value="UNANSWERED">Unanswered Only</option>
+        <option value="WRONG">Wrong Answers Only</option>
+      </select>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+</main>
+
+<footer>
+  Based on "Readings in Philippine History: Course Synthesis & Conclusion" (Candelaria & Alphora, 2018 & course references).
+</footer>
+
+<script>
+const TOPICS = [
+  {
+    id: 1,
+    tag: "Topic 1 • Course Synthesis",
+    title: "Course Overview: Readings in Philippine History",
+    intro: "Parang big-picture summary lang ito ng buong subject: inaaral natin dito kung paano isinulat ang kasaysayan (historiography), nagbabasa ng mga totoong lumang dokumento (primary sources), binubusisi ang mga kontrobersiyang pinagtatalunan, at iniuugnay ang nakaraan sa mga isyu ng Pilipinas ngayon.",
+    bullets: [
+      "Core Theme: Understanding the Past to Shape the Future.",
+      "Apat na haligi ng kurso: Historiography, Primary Sources, Historical Controversies, at Contemporary Philippine Issues."
+    ],
+    takeaway: "Quick Tip: Hindi lang basta memorization ng dates ang subject na ito—tungkol ito sa pag-intindi kung bakit ganito ang Pilipinas ngayon."
+  },
+  {
+    id: 2,
+    tag: "Topic 2 • Foundations",
+    title: "What is History & What Counts as Evidence?",
+    intro: "Ang history ay kwento ng nakaraan ng isang tao o grupo na binubuo ulit gamit ang mga nakasulat na dokumento at iba pang ebidensya. Hindi ito hula o kwentong barbero lang—dapat may konkretong pinagbabasehan.",
+    bullets: [
+      "Reconstructed Past: Binubuo ulit ng mga historian ang nangyari base sa mga naiwang bakas.",
+      "Evidence-Based: Kasama sa ebidensya ang written documents at iba pang non-written sources."
+    ],
+    takeaway: "Quick Tip: Walang ebidensya, walang matibay na kasaysayan."
+  },
+  {
+    id: 3,
+    tag: "Topic 3 • Foundations",
+    title: "History for Whom? (The Written Bias)",
+    intro: "Kung puro nakasulat sa papel lang ang papansinin natin, kulang ang kwento. Madalas kasing mga mananakop at mayayaman lang ang may kakayahang magsulat o magpagawa ng records noon.",
+    bullets: [
+      "Exclusively Written Records: Nagiging kulang o bitin ang kwento kapag nakatali lang sa papel.",
+      "Social Class Discrimination: Naa-out o nakakalimutan ang mga karaniwang tao at indigenous groups na hindi naman nasulat sa archives.",
+      "Colonial & Elite Lens: Kontrolado ng colonizers at ruling classes ang karamihan sa lumang dokumento."
+    ],
+    takeaway: "Quick Tip: Kapag puro written records lang ang tiningnan, boses lang ng elites at colonizers ang maririnig."
+  },
+  {
+    id: 4,
+    tag: "Topic 4 • Foundations",
+    title: "Other Kinds of Historical Sources",
+    intro: "Para hindi mabura ang kwento ng ordinaryong Pilipino at mga katutubo, gumagamit din ang mga historian ng mga ebidensyang hindi nakasulat sa papel.",
+    bullets: [
+      "Oral Traditions: Mga katutubong epiko, folk songs, chants, at kwentuhan sa komunidad.",
+      "Material Culture: Mga nahukay na artifacts, kasangkapan (tools), palayok (pottery), at heritage architecture.",
+      "Collective Memory: Mga karanasan at alaalang pinapasa-pasa ng komunidad mula sa isang henerasyon papunta sa susunod."
+    ],
+    takeaway: "Quick Tip: Epics + Artifacts + Community Memory = mas buong larawan ng kasaysayan."
+  },
+  {
+    id: 5,
+    tag: "Topic 5 • Historiography",
+    title: "What is Historiography?",
+    intro: "Kung ang history ay kwento ng nakaraan, ang historiography naman ay ang pag-aaral sa pagsulat mismo ng history—parang pagtingin sa likod ng kurtina kung paano nabuo ang isang historical text.",
+    bullets: [
+      "Object of Study: History mismo—sinusuri kung paano sinulat ang teksto, sino ang sumulat, at ano ang konteksto noon.",
+      "Methods & Sources: Tinitingnan kung anong methodology at ebidensya ang ginamit ng author.",
+      "Auxiliary Disciplines: Nakikipag-partner sa anthropology, sociology, psychology, economics, at biology."
+    ],
+    takeaway: "Quick Tip: History = what happened; Historiography = how and why it was written that way."
+  },
+  {
+    id: 6,
+    tag: "Topic 6 • Historiography",
+    title: "Schools of Thought in Historiography",
+    intro: "Iba-iba ang lente o diskarte ng mga historian sa pagsusulat ng kasaysayan depende sa pinaniniwalaan nilang school of thought.",
+    bullets: [
+      "Positivism: Mahigpit na umaasa sa empirical at verifiable written documents ('no document, no history').",
+      "Postcolonialism: Hinahamon at binabasag ang colonial narratives para ilabas ang boses ng mga lokal na natabunan.",
+      "The Annales School: Nakatutok sa pangmatagalang social, economic, at cultural structures—hindi lang puro political events o giyera.",
+      "Bagong Kasaysayan / Pantayong Pananaw (Zeus Salazar): History ng Pilipinas na sinulat ng mga Pilipino, para sa mga Pilipino, gamit ang sariling wika at lente."
+    ],
+    takeaway: "Quick Tip: Pantayong Pananaw = 'tayo-tayo' ang nag-uusap at nagkwekwento ng sarili nating kasaysayan."
+  },
+  {
+    id: 7,
+    tag: "Topic 7 • Purpose & Relevance",
+    title: "Why Study History? Relevance of History",
+    intro: "Hindi lang pang-memorize ang history—may apat na malaking silbi ito sa atin bilang mamamayan.",
+    bullets: [
+      "National Unity: Bumubuo ng shared identity at collective consciousness para magkaisa ang bansa.",
+      "Sense of the Present: Ginagamit ang aral ng nakaraan para ipaliwanag kung paano nabuo ang lipunan natin ngayon.",
+      "Learning from Mistakes: Naiiwasan ang pag-ulit ng mga dating pagkakamali sa pamamahala (governance), lipunan, at civic life.",
+      "Understanding Real Life: Habang mas naiintindihan kung paano nangyari ang mga bagay-bagay, mas nagiging malinaw ang human reality."
+    ],
+    takeaway: "Quick Tip: Unity, Present, Mistakes, Real Life—apat na dahilan bakit mahalaga ang history."
+  },
+  {
+    id: 8,
+    tag: "Topic 8 • Objectivity",
+    title: "Subjective, Not 'Chismis'",
+    intro: "May mga nagsasabing parang 'chismis' lang ang history dahil nagtatalo-talo ang mga historian. Kahit may sariling lens ang bawat manunulat, hindi tsismis ang kasaysayan dahil nakatali ito sa ebidensya.",
+    bullets: [
+      "Anchored in Fact: Nakabase sa verified evidence—hindi sa rumor o basta opinyon lang.",
+      "Reconstructing the Past: Inaayos ng historians ang facts sa timelines at cause-and-effect.",
+      "The Historian's Lens: Bawat historian ay hinuhubog ng sarili niyang context, environment, ideology, at education."
+    ],
+    takeaway: "Quick Tip: May bias o lens ang historian (subjective interpretation), pero ang facts ay dapat beripikado (hindi chismis)."
+  },
+  {
+    id: 9,
+    tag: "Topic 9 • Methodology",
+    title: "Primary, Secondary, and Tertiary Sources",
+    intro: "Magkakaiba ang layo ng historical sources mula sa mismong pangyayari—kaya hinahati ito sa tatlong uri.",
+    bullets: [
+      "Primary Sources: Ginawa sa mismong panahon ng event o period na pinag-aaralan (hal. chronicles, diaries, speeches, artifacts).",
+      "Secondary Sources: Ginawa nang mas huli ng author na nag-analyze at gumamit ng primary sources (hal. textbooks, journal articles).",
+      "Tertiary Sources: Mga reference tools na nag-i-index, nagtuturo, o naghahanap ng primary at secondary sources (hal. bibliographies, encyclopedias)."
+    ],
+    takeaway: "Quick Tip: Primary = eyewitness/ka-panahon; Secondary = nag-analyze ng primary; Tertiary = index/hanapan."
+  },
+  {
+    id: 10,
+    tag: "Topic 10 • Methodology",
+    title: "External Criticism vs. Internal Criticism",
+    intro: "Bago pagkatiwalaan ang kahit anong source, pinapadaan muna ito ng historians sa dalawang matinding test.",
+    bullets: [
+      "External Criticism (Authenticity): Sinusuri ang pisikal na katangian (papel, tinta, sulat-kamay, petsa, provenance). Tanong: 'Totoong lumang bagay ba ito at hindi forgery/peke?'",
+      "Internal Criticism (Credibility): Sinusuri ang laman o mensahe mismo kung accurate, totoo, at hindi biased. Tanong: 'Kapani-paniwala at tapat ba ang sinasabi ng author?'"
+    ],
+    takeaway: "Quick Tip: External = pisikal na anyo (Authenticity); Internal = nilalaman at katotohanan (Credibility)."
+  },
+  {
+    id: 11,
+    tag: "Topic 11 • Primary Sources",
+    title: "Five Landmark Primary Sources in Philippine History",
+    intro: "Ito yung limang pangunahing primary sources na binusisi ang content at context para makita kung paano nagbago ang kapangyarihan, paglaban, at pagkakakilanlan mula Spanish era hanggang modern democracy.",
+    bullets: [
+      "The First Voyage Around the World (Antonio Pigafetta): Unang pagtatagpo ng Espanyol at katutubo, pre-colonial society, at Battle of Mactan (1521).",
+      "Kartilya ng Katipunan (Emilio Jacinto): Moral code, civic virtues, at egalitarian principles na gumabay sa Philippine Revolution.",
+      "Proclamation of Philippine Independence (Ambrosio Rianzares Bautista): Deklarasyon ng kalayaan sa Kawit, Cavite (June 12, 1898) at simbolismo ng watawat.",
+      "Political Caricatures of the American Era (Alfred McCoy & Alfredo Roces, 1900–1941): Satirical cartoons na nagbubunyag ng colonial politics, patronage, at hirap ng masa.",
+      "Speech Before the U.S. Congress (Pres. Corazon Aquino, 1986): Pagbabalik ng demokrasya pagkatapos ng EDSA People Power at paghingi ng international support."
+    ],
+    takeaway: "Quick Tip: Tandaan ang 5 pairs—Pigafetta (1521), Jacinto (Kartilya), Bautista (June 12, 1898), McCoy & Roces (1900–1941), Cory Aquino (1986)."
+  },
+  {
+    id: 12,
+    tag: "Topic 12 • Interpretation",
+    title: "Historical Interpretation & Multiperspectivity",
+    intro: "Hindi iisa ang basa sa nakaraan. Nagbabago ang interpretasyon depende sa kung sino ang nagbabasa, kailan ito binasa, at paano ito binasa.",
+    bullets: [
+      "Tracking Shifts Over Time: Nag-eevolve ang kwento; kailangang bantayan kung paano at bakit nagbabago ang narratives.",
+      "Multiperspectivity: Pagtingin sa isang pangyayari, tao, o lipunan mula sa maraming pananaw—bawat isa ay pwedeng valid pero hindi kumpleto (partial).",
+      "Discrepancies & Dissent: Ang mga salungatan at kalabuan sa accounts ang natural na nagpapasimula ng scholarly debate."
+    ],
+    takeaway: "Quick Tip: Dalawang testigo sa iisang event ay pwedeng parehong may punto pero magkaiba ang anggulo."
+  },
+  {
+    id: 13,
+    tag: "Topic 13 • Controversies",
+    title: "Key Philippine Historical Controversies",
+    intro: "Maraming 'spaces for conflict' sa kasaysayan ng Pilipinas kung saan nagbabanggaan ang mga dokumento at testigo.",
+    bullets: [
+      "The Code of Kalantiaw: Nabuking na 20th-century historical hoax lang at hindi totoong pre-colonial law.",
+      "'Sa Aking Mga Kabata': Authorship debate kung talagang batang Jose Rizal ang nagsulat ng tula.",
+      "Site of the First Catholic Mass (1521): Butuan vs. Limasawa—naresolba pabor sa Limasawa gamit ang primary logs.",
+      "The 1872 Cavite Mutiny: Spanish accounts (malaking mutiny/conspiracy) vs. Filipino accounts (protesta laban sa buwis at sapilitang paggawa).",
+      "Rizal's Retraction & Cry of Rebellion (1896): Magkakasalungat na testimonya sa huling oras ni Rizal at sa eksaktong petsa/lugar ng Cry (Pugad Lawin vs. Balintawak)."
+    ],
+    takeaway: "Quick Tip: Kalantiaw = hoax; First Mass = Limasawa; Cavite Mutiny = conspiracy vs. labor tax protest; Cry = Pugad Lawin vs. Balintawak."
+  },
+  {
+    id: 14,
+    tag: "Topic 14 • Interdisciplinary Lens",
+    title: "Connecting Past & Present",
+    intro: "Ang mga problema ng Pilipinas ngayon ay hindi sumulpot nang biglaan—direktang bunga ito ng mga nakaraang desisyon at pangyayari.",
+    bullets: [
+      "Rooted in the Past: Today's problems are direct consequences of past decisions and events.",
+      "Multi- & Inter-disciplinary Approach: Kailangang pagsamahin ang history at iba pang disiplina para ma-gets ang Philippine history.",
+      "Context Shapes Action: Para maintindihan ang kilos ng tao, dapat tingnan kung paano sila hinubog ng kapaligiran at kasaysayan."
+    ],
+    takeaway: "Quick Tip: Hindi sapat ang history mag-isa—kailangan ng tulong ng sociology, psychology, at economics."
+  },
+  {
+    id: 15,
+    tag: "Topic 15 • Psychology Lenses",
+    title: "Psychology Lenses & Sikolohiyang Pilipino",
+    intro: "Pinagsasama ang history at psychology para masagot ang mga problemang panlipunan, pampulitika, at pang-ekonomiya ngayon.",
+    bullets: [
+      "Social Psychology: Paano naaapektuhan ng pakikisalamuha sa grupo at institusyon ang kilos ng indibidwal.",
+      "Cultural Psychology: Paano hinuhubog ng kultura ang tao—at paano rin hinuhubog ng tao ang kultura.",
+      "Political Psychology: Pag-intindi sa pulitika, leaders, at kilos ng mga botante gamit ang psychology.",
+      "Economic Psychology: Behavioral economics—pagsusuri sa mga desisyong pang-ekonomiya sa iba't ibang historical at cultural context.",
+      "Sikolohiyang Pilipino: Pagtuon ng pansin sa mga kaisipang Pilipino sa pamamagitan ng pag-aaral ng konseptong katutubo (hindi puro Western models lang)."
+    ],
+    takeaway: "Quick Tip: Sikolohiyang Pilipino = pag-unawa sa Pinoy gamit ang sariling katutubong konsepto, hindi puro Western theories."
+  },
+  {
+    id: 16,
+    tag: "Topic 16 • Cultural Dynamics",
+    title: "Cultural Contact & Borrowed Systems",
+    intro: "Dahil sa pananakop at pakikipag-ugnayan sa ibang bansa, nagbago ang kultura at mga institusyon natin sa iba't ibang paraan.",
+    bullets: [
+      "Acculturation: Pagbabago sa kultura na dulot ng political conquest at pagpapataw ng colonizers.",
+      "Amalgamation: Paghahalo ng magkakaibang kultura nang hindi binubura ng isang grupo ang kabila.",
+      "Cultural Assimilation: Unti-unting paghalo at pagka-absorb ng isang grupo sa kultura ng mas dominanteng grupo.",
+      "Borrowed Institutions: Ang mga legal, political, at economic institutions ng Pilipinas ay nagmula sa abroad at nabuo sa banyagang konteksto."
+    ],
+    takeaway: "Quick Tip: Acculturation = pilit/conquest; Amalgamation = halo/blend; Assimilation = unti-unting na-absorb."
+  },
+  {
+    id: 17,
+    tag: "Topic 17 • Structural Dynamics",
+    title: "Syncretism & Institutional Loopholes",
+    intro: "Pinaghalo ng mga Pilipino ang katutubong nakasanayan at ang mga hiniram na banyagang sistema—pero nagdulot din ito ng mga butas sa batas.",
+    bullets: [
+      "What is Syncretism?: Pagkakasundo o paghahalo ng indigenous traditions sa foreign o modern systems (makikita sa relihiyon at Philippine Constitution).",
+      "Distortion of Rules: Kapag binago o naiba ang hiniram na sistema mula sa original form nito, lumilitaw ang mga gaps.",
+      "Vulnerability to Corruption: Sinasamantala ng powerful elites ang cultural mismatches para lusutan ang batas—kitang-kita sa agrarian reform at taxation history."
+    ],
+    takeaway: "Quick Tip: Syncretism + binagong borrowed rules = loopholes na nagagamit sa korapsyon sa lupa at buwis."
+  },
+  {
+    id: 18,
+    tag: "Topic 18 • Critical Sociology",
+    title: "Five Questions to Analyze Power & Society (with Answers)",
+    intro: "Kapag hindi swak sa lokal na realidad ang hiniram na sistema, ginagamit ng historians ang limang sociological questions na ito (ka-linya ng Sociological Imagination ni C. Wright Mills) para makita kung sino talaga ang may leverage sa lipunan—at ito ang direktang sagot sa bawat tanong base sa Philippine context:",
+    bullets: [
+      "1. Who controls the production of knowledge? → Sagot: Sa kasaysayan natin, ang colonizers, ruling classes/elites, at mga may hawak ng media, edukasyon, at archives ang nagkokontrol kung aling kwento ang naisusulat at naituturo.",
+      "2. Who controls the system of economic production? → Sagot: Ang mga makapangyarihang elites, malalaking landlords, at mga nagmamay-ari ng lupa, kapital, at negosyo ang may kontrol sa produksyon at yaman.",
+      "3. Whose interest is being protected and advanced? → Sagot: Ang interes ng mga makapangyarihan at ruling elites ang madalas napoprotektahan kapag nababago o nalulusutan ang mga hiniram na batas (gaya sa taxation at agrarian reform).",
+      "4. Who benefits most from the system? → Sagot: Ang mga nasa itaas ng lipunan (elites/power holders) ang pinak nakikinabang sa mga institutional loopholes at hindi patas na sistema.",
+      "5. Who holds more power? → Sagot: Ang mga may kontrol sa kaalaman (knowledge), ekonomiya/lupa, at batas ang may hawak ng mas malaking kapangyarihan—kaya mahalagang suriin ang mga isyu sa land ownership, media, at legislation."
+    ],
+    takeaway: "Quick Tip: Kapag tinanong ni Sir ang 5 Sociological Questions sa land ownership, media, o legislation—ang sagot ay laging nakaturo sa kung paano nakokontrol at napapakinabangan ng elites ang sistema."
+  },
+  {
+    id: 19,
+    tag: "Topic 19 • Classroom to Community",
+    title: "Doing History: Students as Agents of Social Change",
+    intro: "Hindi mo kailangang maging professional historian para gumawa ng history. Bilang estudyante, aktibong kalahok ka sa paghubog ng lipunan at national narrative.",
+    bullets: [
+      "Agents of Social Change: Hindi passive spectators ang students—kasama sila sa pagdodokumento ng nakaraan at kasalukuyan gamit ang source criticism at multiperspectivity.",
+      "Online & Digital Research: Mag-verify gamit ang digital archives, digitized newspapers, at credible scholarly repositories.",
+      "Library & Archival Research: Mag-explore ng primary manuscripts, local collections, at municipal records.",
+      "Biographies & Oral History: Mag-record ng life histories ng kapamilya, matatanda (elders), at local community builders.",
+      "National Heritage Month (May): Makilahok sa museums, heritage sites, at cultural preservation tuwing Mayo."
+    ],
+    takeaway: "Quick Tip: May = National Heritage Month; Oral history = pag-interview sa elders at pamilya."
+  },
+  {
+    id: 20,
+    tag: "Topic 20 • Conclusion",
+    title: "Knowing the Past, Changing the Future (Liberating Education)",
+    intro: "Hindi tayo ikinukulong ng kasaysayan. Kapag ang edukasyon ay tunay na nagpapalaya, ang kaalaman sa nakaraan ang nagbibigay sa atin ng lakas para bumuo ng mas patas na kinabukasan.",
+    bullets: [
+      "Ambeth Ocampo (2022): History is about hope, not despair. Hindi kusa umuulit ang history dahil wala itong sariling isip—tayo ang umuulit nito kapag hindi natin alam o binabalewala natin.",
+      "Mark Twain: 'History doesn't repeat itself, but it often rhymes.' Ang pagkilala sa paulit-ulit na pattern ang tumutulong para putulin ang cycle ng kawalang-katarungan.",
+      "Paulo Freire (Critical Pedagogy): 'When education is not liberating, the dream of the oppressed is to become the oppressor' (katulad ng tanong ni Simoun: 'Why independence, if the slaves of today will be the tyrants of tomorrow?').",
+      "Dr. Jose Rizal: 'Con el recuerdo del pasado, entro en el porvenir.' (I enter the future with a memory of the past.)"
+    ],
+    takeaway: "Quick Tip: Tandaan ang 4 quotes—Ocampo (hope), Twain (rhymes), Freire/Simoun (liberating education), Rizal (recuerdo del pasado)."
+  },
+  {
+    id: 21,
+    tag: "Topic 21 • All Guide Questions Answered",
+    title: "Lahat ng Tanong sa Slides ni Sir — May Direktang Sagot",
+    intro: "Pinagsama-sama rito ang lahat ng tanong na nakasulat mismo sa slides ni Sir mula simula hanggang dulo, kasama ang malinaw na Taglish sagot para ready ka sa recitation o essay:",
+    bullets: [
+      "Q1: What is History & What Counts as Evidence? → Sagot: Ang history ay account ng nakaraan ng isang tao o grupo na muling binuo gamit ang ebidensya. Ang counts as evidence ay hindi lang written documents kundi pati oral traditions (epics, songs), material culture (artifacts, pottery, heritage architecture), at collective memory.",
+      "Q2: History for Whom? → Sagot: Hindi lang dapat para sa elites at colonizers. Kung puro written records lang, nabubura ang ordinaryong tao at indigenous groups (Written Bias / Social Class Discrimination), kaya dapat kasama ang boses ng masa.",
+      "Q3: What is Historiography? → Sagot: Ito ang pag-aaral sa pagsulat mismo ng kasaysayan—sino ang sumulat, paano, sa anong konteksto, anong methods/sources ang ginamit, at paano ito nakikipagtulungan sa ibang disiplina.",
+      "Q4: Why Study History? → Sagot: Para sa (1) National Unity, (2) Sense of the Present, (3) Learning from Mistakes sa governance at lipunan, at (4) Understanding Real Life.",
+      "Q5: External Criticism — 'Is this historical document or artifact physically real and not a forgery?' → Sagot: Sinusuri ito sa pamamagitan ng physical verification (papel, tinta, sulat-kamay, petsa, at provenance) para mapatunayan ang authenticity nito.",
+      "Q6: Internal Criticism — 'Is the author credible, unbiased, and reporting facts accurately?' → Sagot: Sinusuri ito sa pamamagitan ng content examination—pag-check kung totoo, accurate, at walang bias ang mga pahayag sa loob ng source.",
+      "Q7: What is Syncretism? → Sagot: Ang pagkakasundo o paghahalo ng indigenous traditions sa foreign o modern systems (makikita sa relihiyon at Philippine Constitution), na kapag nabago mula sa orihinal ay nagkakaroon ng loopholes sa taxation at agrarian reform.",
+      "Q8: Simoun's Question — 'Why independence, if the slaves of today will be the tyrants of tomorrow?' → Sagot: Walang silbi ang kalayaan kung papalitan lang natin ang banyagang mananakop ng kapwa Pilipinong mapang-api. Kailangan ng liberating education (Paulo Freire) at pag-alala sa nakaraan (Rizal) para makabuo ng patas na lipunan."
+    ],
+    takeaway: "Quick Tip: Kabisaduhin ang Q&A list na ito—ito mismo ang mga tanong na nakalagay sa slides ni Sir!"
+  }
+];
+
+const QUESTIONS = [
+  // Topic 1 (1-7)
+  {t:1, q:"Ano ang pangunahing tema o subtitle ng course synthesis na 'Readings in Philippine History'?", o:["Memorizing Dates to Pass Exams","Understanding the Past to Shape the Future","Western Views on the Philippines","Conquering the Archipelago"], a:1, e:"Ang subtitle ng synthesis ay 'Understanding the Past to Shape the Future'."},
+  {t:1, q:"Alin sa mga sumusunod ang HINDI kabilang sa apat na pangunahing saklaw na binanggit sa course synthesis?", o:["Historiography","Primary Sources","Historical Controversies","Astrological Predictions"], a:3, e:"Ang apat na nakalista ay Historiography, Primary Sources, Historical Controversies, at Contemporary Philippine Issues."},
+  {t:1, q:"Bakit inuugnay ang nakaraan sa 'Contemporary Philippine Issues' sa kursong ito?", o:["Para makita kung paano nakaaapekto ang nakaraan sa paghubog ng kinabukasan","Para kalimutan na ang mga lumang dokumento","Para gawing tsismis ang kasaysayan","Para purihin ang lahat ng mananakop"], a:0, e:"Layunin ng kurso na unawain ang nakaraan upang makatulong sa paghubog ng mas maayos na kinabukasan at pag-intindi sa kasalukuyang isyu."},
+  {t:1, q:"Sino ang mga pangunahing may-akda ng textbook na 'Readings in Philippine History' (2018) sa references ng course guide?", o:["Candelaria, J. L. P., & Alphora, V. C.","Pigafetta, A., & Jacinto, E.","McCoy, A., & Roces, A.","Twain, M., & Freire, P."], a:0, e:"Sina John Lee P. Candelaria at Veronica C. Alphora (2018) ang may-akda ng pangunahing textbook reference."},
+  {t:1, q:"Sa course synthesis, ano ang pangunahing pokus ng pagbabasa ng kasaysayan?", o:["Pagsusuri ng primary sources, historiography, kontrobersiya, at kasalukuyang isyu","Pagkabisa lang ng pangalan ng lahat ng gobernador-heneral","Pag-iwas sa mga debate sa kasaysayan","Pagbasa lang ng modernong nobela"], a:0, e:"Pinagsasama ng kurso ang historiography, primary sources, controversies, at contemporary issues."},
+  {t:1, q:"Anong klase ng pag-iisip ang hinuhubog ng pagsusuri sa mga kontrobersiya at magkakaibang sources?", o:["Critical thinking","Blind obedience","Passive memorization","Historical denial"], a:0, e:"Ang pagsubaybay sa mga debate at magkakaibang pananaw ay nagpapatalas ng critical thinking."},
+  {t:1, q:"Ano ang ibig sabihin ng 'Course Synthesis & Conclusion'?", o:["Pagbubuod at pag-uugnay ng lahat ng pangunahing aral sa buong semestre","Unang araw ng klase","Listahan lang ng mga bayani","Pagsusulit sa matematika"], a:0, e:"Pinagdurugtong nito ang lahat ng modules mula foundations hanggang liberating education."},
+
+  // Topic 2 (8-14)
+  {t:2, q:"Paano binigyang-kahulugan ang 'History' sa Foundations of Historical Study?", o:["Isang kathang-isip na kwento ng mga hari","Account ng nakaraan ng isang tao o grupo na muling binuo gamit ang written documents at iba pang historical evidence","Listahan ng mga hula para sa susunod na taon","Koleksyon ng mga sabi-sabi sa baryo"], a:1, e:"History is the account of a person's or group's past reconstructed through written documents and other historical evidence."},
+  {t:2, q:"Ano ang ibig sabihin ng 'reconstructed' sa kahulugan ng kasaysayan?", o:["Muling binubuo ang larawan ng nakaraan base sa mga natitirang ebidensya","Iniimbento mula sa wala","Binabago ayon sa gusto ng pulitiko","Sinisira ang mga lumang gusali"], a:0, e:"Hindi na natin maibabalik ang nakaraan nang literal, kaya muling binubuo (reconstructed) ito gamit ang ebidensya."},
+  {t:2, q:"Ano ang kailangan upang ang isang salaysay tungkol sa nakaraan ay ituring na kasaysayan?", o:["Historical evidence","Sikat na artista","Viral post sa social media","Opinyon ng iisang tao"], a:0, e:"Ang kasaysayan ay nakasalalay sa historical evidence—hindi sa hula o sabi-sabi."},
+  {t:2, q:"Kaninong nakaraan ang maaaring buuin sa pag-aaral ng history?", o:["Isang tao (person) o isang grupo (group)","Mga hari at presidente lang","Mga banyaga lang","Mga mayayaman lang"], a:0, e:"Ayon sa definition, saklaw nito ang nakaraan ng 'a person's or group's past'."},
+  {t:2, q:"Alin sa mga sumusunod ang itinuturing na bahagi ng historical evidence?", o:["Written documents at iba pang non-written sources","Mga panaginip","Mga hula sa baraha","Mga tsismis na walang pinagmulan"], a:0, e:"Kasama sa evidence ang written documents at iba pang ebidensya gaya ng oral traditions at material culture."},
+  {t:2, q:"Bakit hindi sapat ang iisang dokumento lang para mabuo ang buong kasaysayan?", o:["Dahil maaaring may kulang o may kinikilingan ang iisang source","Dahil bawal magbasa ng dalawang libro","Dahil lahat ng dokumento ay peke","Dahil hindi mahalaga ang ebidensya"], a:0, e:"Kailangan ng iba't ibang ebidensya upang mapunan ang kakulangan ng bawat source."},
+  {t:2, q:"Ano ang pangunahing tanong sa unang bahagi ng Foundations of Historical Study?", o:["What is History & What Counts as Evidence?","How to Become a Politician?","Why Are Textbooks Expensive?","Who Invented Paper?"], a:0, e:"Ito ang mismong pamagat ng unang seksyon: 'What is History & What Counts as Evidence?'."},
+
+  // Topic 3 (15-21)
+  {t:3, q:"Ano ang tinutukoy ng 'The Written Bias' o 'History for Whom?'?", o:["Ang pagiging kulang ng kasaysayan kapag nilimitahan lang ito sa mga nakasulat na dokumento","Ang pagbabawal sa pagsusulat ng libro","Ang pagiging tama ng lahat ng papel na dokumento","Ang pagtuturo ng calligraphy"], a:0, e:"Ang paglilimita ng kasaysayan sa paper documents ay lumilikha ng incomplete narrative."},
+  {t:3, q:"Sino ang madalas na naa-out o nagiging marginalized kapag puro written records lang ang basehan?", o:["Ordinary people at indigenous groups na hindi naitala sa papel","Mga gobernador-heneral","Mga may-ari ng palimbagan","Mga dayuhang mananakop"], a:0, e:"Tinatawag itong Social Class Discrimination—nakakalimutan ang ordinaryong tao at katutubo na wala sa paper records."},
+  {t:3, q:"Sino ang karaniwang may kontrol sa mga nakasulat na dokumento noong panahon ng kolonyalismo?", o:["Colonizers at ruling classes (elites)","Mga magsasaka sa liblib na baryo","Mga batang mag-aaral","Mga katutubong mangangaso"], a:0, e:"Ayon sa Colonial & Elite Lens, written records were historically controlled by colonizers and ruling classes."},
+  {t:3, q:"Ano ang epekto kung aasa lang tayo sa 'Exclusively Written Records'?", o:["Nakakagawa ito ng hindi kumpletong kwento (incomplete narrative)","Nagiging 100% patas ang kasaysayan","Nabibigyan ng boses ang lahat ng katutubo","Wala nang kailangang suriin pang ibang ebidensya"], a:0, e:"Restricting history strictly to paper documents creates an incomplete narrative."},
+  {t:3, q:"Anong konsepto ang naglalarawan sa pag-itsapwera sa mga karaniwang tao dahil wala silang written records?", o:["Social Class Discrimination","Positivism","Amalgamation","External Criticism"], a:0, e:"Social Class Discrimination ang tawag sa marginalization ng ordinary people at indigenous groups na hindi recorded on paper."},
+  {t:3, q:"Sinong historian sa references ang kilala sa konseptong 'History from below' na nagbibigay-pansin sa ordinaryong tao?", o:["E. P. Thompson","Antonio Pigafetta","Ambrosio Rianzares Bautista","Peter Munz"], a:0, e:"Si E. P. Thompson (1966) ang sumulat ng 'History from below' na nakalista sa references ng course guide."},
+  {t:3, q:"Bakit sinasabing 'History isn't just what was written down by elites or colonizers'?", o:["Dahil mabubura ang kwento ng ordinaryong tao kung puro papel ng makapangyarihan ang titingnan","Dahil bawal basahin ang mga sinulat ng Espanyol","Dahil lahat ng elites ay nagsisinungaling","Dahil walang papel noong unang panahon"], a:0, e:"Kung paper records lang ng elites ang titingnan, mabubura sa kasaysayan ang ordinaryong mamamayan."},
+
+  // Topic 4 (22-28)
+  {t:4, q:"Alin sa mga sumusunod ang halimbawa ng 'Oral Traditions' bilang historical source?", o:["Indigenous epics, folk songs, chants, at community storytelling","Lumang palayok at barya","Textbooks sa college","Opisyal na resibo ng buwis"], a:0, e:"Kabilang sa Oral Traditions ang indigenous epics, folk songs, chants, at community storytelling."},
+  {t:4, q:"Ano ang tawag sa archaeological artifacts, tools, pottery, at heritage architecture?", o:["Material Culture","Oral Traditions","Tertiary Sources","Positivism"], a:0, e:"Ang Material Culture ay binubuo ng pisikal na bagay tulad ng artifacts, tools, pottery, at heritage architecture."},
+  {t:4, q:"Ano ang 'Collective Memory' bilang batis ng kasaysayan?", o:["Lived experiences at communal memories na ipinapasa sa bawat henerasyon","Memory card ng camera","Listahan ng mga libro sa library","Mga batas na isinulat ng hari"], a:0, e:"Collective Memory refers to lived experiences and communal memories passed across generations."},
+  {t:4, q:"Bakit gumagamit ang mga historian ng epics, songs, artifacts, at buildings bukod sa papel?", o:["Para makuha ang buong larawan (full picture) at hindi mabura ang ordinaryong tao","Para mapahaba lang ang syllabus","Para palitan ang lahat ng primary documents","Para gawing libangan ang klase"], a:0, e:"Ginagamit ang mga ito upang makuha ang buong kwento ng lipunan, lalo na ng mga hindi naisulat sa papel."},
+  {t:4, q:"Ang mga lumang simbahan, bahay-na-bato, at sinaunang palayok ay pumapasok sa anong kategorya?", o:["Material Culture","Oral Traditions","Social Psychology","Tertiary Sources"], a:0, e:"Bahagi sila ng Material Culture (pottery at heritage architecture)."},
+  {t:4, q:"Ang Hudhud ng Ifugao at Darangen ng Maranao ay mga halimbawa ng anong historical source?", o:["Oral Traditions","Material Culture","Positivist Documents","Tertiary References"], a:0, e:"Ang mga katutubong epiko at chant ay nasa ilalim ng Oral Traditions."},
+  {t:4, q:"Paano nakatutulong ang Collective Memory sa isang komunidad?", o:["Pinananatili nito ang buhay na karanasan at alaala ng komunidad sa paglipas ng henerasyon","Pinapawalang-bisa nito ang lahat ng ebidensya","Ginagawa nitong lihim ang kasaysayan","Pinipigilan nito ang pag-aaral ng nakaraan"], a:0, e:"Naipapasa nito ang lived experiences ng komunidad mula sa matatanda papunta sa susunod na salinlahi."},
+
+  // Topic 5 (29-35)
+  {t:5, q:"Ano ang pangunahing pinag-aaralan (Object of Study) ng Historiography?", o:["Ang kasaysayan mismo—kung paano sinulat ang historical text, sino ang sumulat, at sa anong konteksto","Ang paghula sa lagay ng panahon","Ang pagguhit ng mapa ng mundo","Ang pagtuturo ng wikang Latin"], a:0, e:"Historiography examines history itself: how a historical text was written, by whom, and in what context."},
+  {t:5, q:"Ano ang ginagawa ng historiography sa 'Methods & Sources' ng isang may-akda?", o:["Sinusuri at tinataya ang historical methodology at ebidensyang ginamit ng author","Binabalewala ang pinagmulan ng datos","Pinapalitan ang pangalan ng author","Kinokopya nang walang pagsusuri"], a:0, e:"Evaluates the specific historical methodology and evidence used by the author."},
+  {t:5, q:"Alin sa mga sumusunod ang kabilang sa 'Auxiliary Disciplines' na nakikipagtulungan sa historiography?", o:["Anthropology, sociology, psychology, economics, at biology","Astrology at numerology","Alchemy at magic","Wala—nag-iisa lang ang history"], a:0, e:"Nakikipagtulungan ang historiography sa anthropology, sociology, psychology, economics, at biology."},
+  {t:5, q:"Ano ang ibig sabihin ng metaporang 'Historiography asks us to look behind the curtain of historical writing'?", o:["Suriin kung sino ang nasa likod ng pagsulat, ano ang motibo, at paano binuo ang kwento","Isara ang kurtina ng silid-aralan","Itago ang mga lumang libro","Magtanghal ng dula sa entablado"], a:0, e:"Ibig sabihin nito, hindi lang basta binabasa ang text—sinusuri kung paano at bakit ito isinulat."},
+  {t:5, q:"Bakit kailangang makipag-team up ng history sa biology, anthropology, at economics?", o:["Dahil mas malalim na naipaliliwanag ng ibang disiplina ang ebidensya, lipunan, at pag-uugali ng tao","Dahil walang sariling paksa ang history","Para maging science subject ang history","Para mabawasan ang babasahin"], a:0, e:"Ang auxiliary disciplines ay tumutulong sa pagsusuri ng ebidensya, kultura, ekonomiya, at tao."},
+  {t:5, q:"Kapag tinanong mong 'Sino ang sumulat ng dokumentong ito at ano ang sitwasyon niya noon?', anong gawain ito?", o:["Historiography","Positivist memorization","Amalgamation","Assimilation"], a:0, e:"Ang pagsusuri sa kung sino ang sumulat, paano, at sa anong konteksto ay sentro ng historiography."},
+  {t:5, q:"Ano ang pagkakaiba ng History at Historiography?", o:["History ang pag-aaral sa nakaraan; Historiography ang pag-aaral kung paano isinulat ang kasaysayan","Pareho lang silang walang pagkakaiba","History ay fiction; Historiography ay math","Historiography ay para lang sa science"], a:0, e:"History studies the past; Historiography studies the writing of history itself."},
+
+  // Topic 6 (36-43)
+  {t:6, q:"Anong school of thought ang naniniwala sa prinsipyong 'no document, no history'?", o:["Positivism","Postcolonialism","The Annales School","Pantayong Pananaw"], a:0, e:"Ang Positivism ay mahigpit na umaasa sa empirical, verifiable written documents ('no document, no history')."},
+  {t:6, q:"Aling school of thought ang humahamon at bumabasag sa colonial narratives upang mabawi ang suppressed local voices?", o:["Postcolonialism","Positivism","Economic Psychology","External Criticism"], a:0, e:"Postcolonialism challenges and deconstructs colonial narratives to recover suppressed local voices."},
+  {t:6, q:"Ano ang pangunahing pokus ng 'The Annales School'?", o:["Long-term social, economic, at cultural structures kaysa political events lang","Mga petsa ng kapanganakan ng mga hari","Mga dokumentong gawa lang ng kolonisador","Mga hula sa hinaharap"], a:0, e:"The Annales School focuses on long-term social, economic, and cultural structures rather than just political events."},
+  {t:6, q:"Ano ang ibig sabihin ng 'Pantayong Pananaw' sa Bagong Kasaysayan?", o:["Kasaysayan ng Pilipinas na isinulat ng mga Pilipino, para sa mga Pilipino, sa sariling wika at lente","Kasaysayang isinulat ng mga Espanyol para sa hari ng Espanya","Kasaysayang nakasulat lang sa wikang Ingles para sa turista","Kasaysayang nakabatay lang sa mga banyagang textbook"], a:0, e:"Pantayong Pananaw: Philippine history written by Filipinos, for Filipinos, in our own language and lens."},
+  {t:6, q:"Sino ang Pilipinong historian sa references na nagsulong ng 'Ang Pantayong Pananaw sa Agham Panlipunan'?", o:["Zeus A. Salazar","Antonio Pigafetta","Alfred McCoy","Ambrosio Rianzares Bautista"], a:0, e:"Si Dr. Zeus A. Salazar (2000) ang pangunahing proponent ng Pantayong Pananaw."},
+  {t:6, q:"Kung aaralin ng isang historian ang pagbabago sa pagsasaka, klima, at pamumuhay ng mga Pilipino sa loob ng 300 taon, anong school of thought ito?", o:["The Annales School","Positivism","External Criticism","Tertiary Indexing"], a:0, e:"Nakatuon ang Annales School sa pangmatagalang social, economic, at cultural structures."},
+  {t:6, q:"Ano ang kahinaan ng purong Positivism sa pag-aaral ng pre-colonial Philippines?", o:["Maaari nitong balewalain ang mga grupong walang nakasulat na dokumento ('no document, no history')","Masyado itong umaasa sa oral epics","Hindi ito naniniwala sa kahit anong dokumento","Tinatanggap nito ang lahat ng tsismis"], a:0, e:"Dahil 'no document, no history' ang Positivism, nagiging dehado ang mga lipunang oral ang tradisyon."},
+  {t:6, q:"Paano binabago ng Pantayong Pananaw ang pagkwekwento ng kasaysayan ng Pilipinas?", o:["Inililipat nito ang lente para tayo mismo ang magkwento ng sarili nating istorya mula sa sariling pananaw","Ipinauubaya nito sa mga dayuhan ang pagsulat ng kasaysayan natin","Ipinagbabawal nito ang paggamit ng wikang Filipino","Inaalis nito ang mga katutubong konsepto"], a:0, e:"Pantayong Pananaw shifts the lens so Filipinos tell their own story from their own perspective."},
+
+  // Topic 7 (44-50)
+  {t:7, q:"Aling kahalagahan ng kasaysayan ang bumubuo ng shared identity at collective consciousness upang pag-isahin ang bansa?", o:["National Unity","Economic Psychology","External Criticism","Acculturation"], a:0, e:"National Unity: Builds shared identity and collective consciousness to unite a nation."},
+  {t:7, q:"Paano nakatutulong ang 'Sense of the Present' bilang silbi ng kasaysayan?", o:["Ginagamit ang mga aral ng nakaraan upang ipaliwanag kung ano ang bumuo sa lipunan natin ngayon","Pinipigilan nito ang pagbabago sa teknolohiya","Tinuturuan tayong mabuhay na lang sa nakaraan","Iniiwasan nito ang kasalukuyang balita"], a:0, e:"Sense of the Present uses lessons from the past to explain what created our present-day society."},
+  {t:7, q:"Ano ang layunin ng 'Learning from Mistakes' sa pag-aaral ng history?", o:["Maiwasan ang pag-ulit ng mga nakaraang pagkakamali sa governance, society, at civic life","Sisihin lang ang mga ninuno natin","Ulitin ang mga maling polisiya","Kalimutan ang mga pagkakamali ng gobyerno"], a:0, e:"Prevents repeating past errors in governance, society, and civic life."},
+  {t:7, q:"Ano ang ibig sabihin ng 'Understanding Real Life' sa Relevance of History?", o:["Habang mas malalim mong natututunan kung paano nangyari ang mga kaganapan, mas nauunawaan mo ang human reality","Mas nagiging madali ang paglalaro ng video games","Mas tumataas ang presyo ng bilihin","Mas nagiging lihim ang mga batas"], a:0, e:"The deeper you learn how events unfolded, the better you understand human reality."},
+  {t:7, q:"Alin sa mga sumusunod ang HINDI kasama sa apat na punto sa ilalim ng 'Relevance of History'?", o:["National Unity","Sense of the Present","Learning from Mistakes","Guaranteeing Instant Wealth"], a:3, e:"Ang apat na nakalista ay National Unity, Sense of the Present, Learning from Mistakes, at Understanding Real Life."},
+  {t:7, q:"Kapag sinuri ng mga botante ang nakaraang pamamahala upang hindi na maulit ang korapsyon, anong relevance of history ito?", o:["Learning from Mistakes","Material Culture","External Criticism","Tertiary Sources"], a:0, e:"Ang paggamit ng aral ng nakaraan upang maiwasan ang pagkakamali sa governance ay Learning from Mistakes."},
+  {t:7, q:"Paano nabubuo ang 'National Unity' sa pamamagitan ng kasaysayan?", o:["Sa pagkakaroon ng shared identity at collective consciousness bilang isang bayan","Sa pagkakanya-kanya ng bawat rehiyon","Sa paglimot sa sariling wika","Sa pag-iwas sa mga pambansang isyu"], a:0, e:"Ang pagkilala sa pinagsamahang kasaysayan ay bumubuo ng shared identity at collective consciousness."},
+
+  // Topic 8 (51-57)
+  {t:8, q:"Bakit sinasabing 'Subjective, Not Chismis' ang kasaysayan?", o:["May sariling lente ang bawat historian pero nakatali pa rin sa verified evidence—hindi sa rumor","Dahil pareho lang ang history at tsismis sa kanto","Dahil walang ebidensya ang kahit sinong historian","Dahil bawal magkaiba ang opinyon ng historians"], a:0, e:"True history is strictly anchored in verified evidence—never rumors or mere opinion—kahit may sariling lens ang historian."},
+  {t:8, q:"Ano-ano ang humuhubog sa 'The Historian's Lens'?", o:["Context, environment, ideology, at education ng historian","Kulay ng damit ng historian","Haba ng buhok ng historian","Uri ng sasakyan ng historian"], a:0, e:"Every historian is shaped by their own context, environment, ideology, and education."},
+  {t:8, q:"Paano inaayos ng mga historian ang mga facts kapag binubuo ang nakaraan?", o:["Inoorganisa sa timelines at cause-and-effect","Pinaghahalo nang walang ayos","Binubura ang mga petsa","Ginagawang tula lahat"], a:0, e:"Historians access the past through sources, organizing facts into timelines and cause-and-effect."},
+  {t:8, q:"Bakit minsan inaakala ng ibang tao na 'chismis' lang ang kasaysayan?", o:["Dahil nagkakaroon ng pagkakaiba o debate ang mga historian sa interpretasyon","Dahil gawa-gawa lang ang lahat ng dokumento","Dahil walang library sa Pilipinas","Dahil bawal ang ebidensya"], a:0, e:"People sometimes dismiss history as chismis because historians disagree—pero ang debate ay nakabase sa ebidensya."},
+  {t:8, q:"Ano ang pangunahing pinagkaiba ng history sa rumor o gossip?", o:["Ang history ay nakatali sa verified evidence (Anchored in Fact)","Ang history ay mas mabilis kumalat sa barangay","Ang rumor ay laging may bibliography","Walang pinagkaiba"], a:0, e:"Anchored in Fact: History is strictly based on verified evidence—never rumor or mere opinion."},
+  {t:8, q:"Kung dalawang historian ang magkaiba ng paliwanag sa iisang dokumento dahil sa magkaiba nilang pinag-aralan at paniniwala, ano ang tawag dito?", o:["The Historian's Lens","Forgery","Tertiary Source","Cultural Assimilation"], a:0, e:"Ipinapakita nito ang Historian's Lens—ang epekto ng background, ideology, at education sa pagsusulat."},
+  {t:8, q:"Ano ang papel ng 'cause-and-effect' sa trabaho ng isang historian?", o:["Ipakita kung paano nagbunga ang isang pangyayari sa susunod na kaganapan","Hulaan ang numero sa lotto","Mag-imbento ng karakter","Balewalain ang pagkakasunod-sunod ng oras"], a:0, e:"Inoorganisa ang facts sa timelines at cause-and-effect para maging malinaw ang daloy ng kasaysayan."},
+
+  // Topic 9 (58-65)
+  {t:9, q:"Ano ang katangian ng isang 'Primary Source'?", o:["Ginawa sa mismong panahon ng event, period, o subject na pinag-aaralan","Sinulat 100 taon matapos ang pangyayari gamit ang textbooks","Isang encyclopedia entry","Isang modernong blog post tungkol sa 1898"], a:0, e:"Primary sources are produced at the exact same time as the event, period, or subject being studied."},
+  {t:9, q:"Alin sa mga sumusunod ang halimbawa ng Primary Source?", o:["Chronicles, diaries, speeches, at artifacts mula sa panahong pinag-aaralan","Modernong high school history textbook","Wikipedia article","Bibliography index"], a:0, e:"Chronicles, diaries, speeches, at artifacts na kapanahon ng event ay primary sources."},
+  {t:9, q:"Ano ang 'Secondary Source'?", o:["Ginawa nang mas huli ng author na nag-analyze at gumamit ng primary sources","Unang-unang saksi sa labanan","Sinaunang palayok na nahukay sa kweba","Orihinal na diary ni Jose Rizal"], a:0, e:"Secondary sources are produced later by an author who analyzed and used primary sources (e.g., textbooks, journal articles)."},
+  {t:9, q:"Ano ang gamit ng 'Tertiary Sources'?", o:["Reference tools na nag-i-index, tumutukoy, at naghahanap ng primary at secondary sources","Mga orihinal na talumpati ng pangulo","Mga lumang barya noong panahon ng Espanyol","Mga liham ng katipunero"], a:0, e:"Tertiary sources are reference tools that index, identify, and locate primary and secondary sources (e.g., bibliographies, encyclopedias)."},
+  {t:9, q:"Ang isang encyclopedia at bibliography ay halimbawa ng anong uri ng source?", o:["Tertiary Sources","Primary Sources","Material Culture","Oral Traditions"], a:0, e:"Bibliographies at encyclopedias ay nakalista bilang halimbawa ng Tertiary Sources."},
+  {t:9, q:"Ang isang journal article na isinulat noong 2024 na nagsusuri sa diary ni Pigafetta ay anong uri ng source?", o:["Secondary Source","Primary Source","Tertiary Source","Oral Tradition"], a:0, e:"Dahil isinulat ito nang mas huli at nag-analyze ng primary source, isa itong Secondary Source."},
+  {t:9, q:"Ang orihinal na talumpati ni Pangulong Corazon Aquino sa U.S. Congress noong 1986 ay anong uri ng source?", o:["Primary Source","Secondary Source","Tertiary Source","Hoax"], a:0, e:"Ito ay dokumento/talumpating nilikha sa mismong panahon ng pangyayari kaya isa itong Primary Source."},
+  {t:9, q:"Bakit mahalagang malaman kung primary, secondary, o tertiary ang isang source?", o:["Para malaman kung gaano ito kalapit sa mismong pangyayari at paano ito dapat suriin","Para mabilang lang ang pahina ng libro","Para maiwasan ang pagbabasa ng primary sources","Para gawing pare-pareho ang lahat ng sanggunian"], a:0, e:"Tinutulungan tayo nitong sukatin ang lapit ng ebidensya sa aktwal na pangyayari."},
+
+  // Topic 10 (66-73)
+  {t:10, q:"Ano ang pangunahing sinusuri ng 'External Criticism'?", o:["Authenticity o pagiging tunay ng pisikal na dokumento/artifact (papel, tinta, sulat-kamay, petsa, provenance)","Kung nagsasabi ba ng totoo ang may-akda","Kung maganda ba ang grammar ng teksto","Kung sikat ba ang publisher"], a:0, e:"External Criticism verifies the genuineness of evidence by examining physical traits (paper, ink, handwriting, date, provenance)."},
+  {t:10, q:"Ano ang core question ng External Criticism?", o:["Is this historical document or artifact physically real and not a forgery?","Is the author unbiased?","How many pages does the book have?","Who won the election?"], a:0, e:"Core Question ng External Criticism: 'Is this historical document or artifact physically real and not a forgery?'"},
+  {t:10, q:"Ano ang pangunahing sinusuri ng 'Internal Criticism'?", o:["Credibility—katotohanan, katumpakan (accuracy), at factuality ng mga pahayag sa loob ng source","Uri ng papel at kulay ng tinta","Timbang ng artifact","Presyo ng dokumento sa auction"], a:0, e:"Internal Criticism evaluates the truthfulness, accuracy, and factuality of the statements inside the source."},
+  {t:10, q:"Ano ang core question ng Internal Criticism?", o:["Is the author credible, unbiased, and reporting facts accurately?","Is the ink from the 16th century?","Where was the paper manufactured?","Is the artifact made of clay?"], a:0, e:"Core Question ng Internal Criticism: 'Is the author credible, unbiased, and reporting facts accurately?'"},
+  {t:10, q:"Kung sinuri ng eksperto ang edad ng papel at tinta ng isang lumang kasulatan para malaman kung peke ito, anong criticism ito?", o:["External Criticism","Internal Criticism","Political Psychology","Amalgamation"], a:0, e:"Ang pagsusuri sa pisikal na katangian gaya ng papel at tinta ay External Criticism."},
+  {t:10, q:"Kung ikinumpara ng historian ang salaysay ng isang sundalo sa iba pang testigo para malaman kung nagmamalabis o may bias siya, anong criticism ito?", o:["Internal Criticism","External Criticism","Tertiary Indexing","Acculturation"], a:0, e:"Ang pagsusuri sa katotohanan at bias ng nilalaman ay Internal Criticism."},
+  {t:10, q:"Ano ang ibig sabihin ng 'provenance' sa External Criticism?", o:["Pinagmulan at kasaysayan ng pagmamay-ari/pag-iingat sa dokumento o artifact","Opinyon ng mambabasa","Buod ng kwento","Pamagat ng kabanata"], a:0, e:"Ang provenance ay ang rekord ng pinagmulan at pagkakapasa-pasa ng isang dokumento o artifact upang mapatunayang hindi ito peke."},
+  {t:10, q:"Alin ang nauuna karaniwan bago pagkatiwalaan ang nilalaman ng isang lumang dokumento?", o:["Tinitiyak muna sa External Criticism na tunay ang dokumento, at sa Internal Criticism na kapani-paniwala ang laman","Diretsong pinaniniwalaan nang walang pagsusuri","Binabago muna ang nakasulat","Itinatapon ang primary source"], a:0, e:"Dalawang test ang pinapadaan: External (authenticity) at Internal (credibility)."},
+
+  // Topic 11 (74-82)
+  {t:11, q:"Sino ang sumulat ng 'The First Voyage Around the World' na nagtala ng pre-colonial society at Battle of Mactan (1521)?", o:["Antonio Pigafetta","Emilio Jacinto","Ambrosio Rianzares Bautista","Alfred McCoy"], a:0, e:"Si Antonio Pigafetta ang chronicler ng ekspedisyon ni Magellan na nagtala ng 1521 encounters at Battle of Mactan."},
+  {t:11, q:"Sino ang may-akda ng 'Kartilya ng Katipunan'?", o:["Emilio Jacinto","Jose Rizal","Corazon Aquino","Zeus Salazar"], a:0, e:"Si Emilio Jacinto ang sumulat ng Kartilya ng Katipunan—moral code at egalitarian principles ng rebolusyon."},
+  {t:11, q:"Ano ang pangunahing nilalaman ng 'Kartilya ng Katipunan'?", o:["Moral code, civic virtues, at egalitarian principles na gumabay sa Philippine Revolution","Listahan ng mga buwis ng Espanya","Mapa ng mga dagat sa Visayas","Kasunduan sa Estados Unidos"], a:0, e:"Ang Kartilya ay gabay sa asal, civic virtues, at pagkakapantay-pantay ng mga Katipunero."},
+  {t:11, q:"Sino ang sumulat at bumasa ng 'Proclamation of Philippine Independence' noong June 12, 1898?", o:["Ambrosio Rianzares Bautista","Emilio Jacinto","Antonio Pigafetta","Alfredo Roces"], a:0, e:"Si Ambrosio Rianzares Bautista ang may-akda ng Proclamation of Philippine Independence sa Kawit, Cavite."},
+  {t:11, q:"Bukod sa deklarasyon ng kalayaan sa Kawit, Cavite (June 12, 1898), ano pa ang ipinaliwanag sa Proclamation of Philippine Independence?", o:["Ang simbolikong kahulugan ng watawat ng Pilipinas","Ang batas sa agrarian reform noong 1988","Ang talumpati sa U.S. Congress","Ang resulta ng Battle of Mactan"], a:0, e:"Nakapaloob dito ang deklarasyon ng soberanya at ang symbolic meaning ng Philippine flag."},
+  {t:11, q:"Sino ang nagtipon at nag-analyze ng 'Political Caricatures of the American Era (1900–1941)'?", o:["Alfred McCoy & Alfredo Roces","Candelaria & Alphora","Pigafetta & Magellan","Freire & Twain"], a:0, e:"Sina Alfred McCoy at Alfredo Roces ang nag-compile ng Political Caricatures of the American Era (1900–1941)."},
+  {t:11, q:"Ano ang inilalantad ng 'Political Caricatures of the American Era'?", o:["Satirical cartoons na nagbubunyag ng colonial politics, patronage, at everyday social struggles","Mga litrato ng Battle of Mactan","Mga katutubong epiko mula sa Mindanao","Mga talumpati ni Jose Rizal sa Espanya"], a:0, e:"Ipinakita ng mga karikatura ang pulitikang kolonyal, patronage, at pang-araw-araw na hirap ng mamamayan."},
+  {t:11, q:"Ano ang pangunahing tema ng 'Speech Before the U.S. Congress' ni Pres. Corazon Aquino noong 1986?", o:["Pagbabalik ng demokrasya pagkatapos ng EDSA People Power at paghingi ng international support","Pagdedeklara ng giyera laban sa Espanya","Pagtatatag ng Katipunan","Pagtatanggol sa Code of Kalantiaw"], a:0, e:"Tinalakay ni Pres. Corazon Aquino ang restoration of Philippine democracy matapos ang EDSA People Power at appeal for international support."},
+  {t:11, q:"Ano ang ipinakita ng sabay-sabay na pagsusuri sa content at context ng limang landmark primary sources na ito?", o:["Kung paano nagbago ang power, resistance, at identity mula Spanish era hanggang modern democracy","Kung paano gumawa ng papel noong 1521","Kung paano umiwas sa pagbabayad ng buwis","Kung paano maging cartoonist"], a:0, e:"Ipinakita nito ang ebolusyon ng kapangyarihan (power), paglaban (resistance), at pagkakakilanlan (identity)."},
+
+  // Topic 12 (83-89)
+  {t:12, q:"Bakit nagkakaiba-iba ang interpretasyon sa iisang primary source?", o:["Depende sa kung sino ang nagbabasa, kailan ito binasa, at paano ito binasa","Dahil nagbabago ang tinta sa papel gabi-gabi","Dahil iisa lang ang pwedeng magbasa ng kasaysayan","Dahil bawal magtanong ang estudyante"], a:0, e:"Why Interpretations Vary: Depends on who reads the primary source, when it was read, and how it was read."},
+  {t:12, q:"Ano ang ibig sabihin ng 'Multiperspectivity' sa pag-aaral ng kasaysayan?", o:["Pagtingin sa mga pangyayari, personalidad, at lipunan mula sa maraming pananaw—bawat isa ay posibleng valid pero partial","Pagpili lang ng iisang panig at pagbura sa iba","Pagtanggap sa lahat ng tsismis bilang katotohanan","Pag-iwas sa mga kontrobersyal na paksa"], a:0, e:"Multiperspectivity means viewing historical events, figures, and societies from multiple viewpoints—each potentially valid yet partial."},
+  {t:12, q:"Bakit sinasabing 'potentially valid yet partial' ang bawat viewpoint sa multiperspectivity?", o:["Dahil may bahagi ng katotohanan ang isang saksi pero hindi niya nakikita ang buong pangyayari","Dahil lahat ng saksi ay nagsisinungaling","Dahil walang saksi sa kasaysayan","Dahil laging kumpleto ang isang dokumento"], a:0, e:"Ang bawat saksi ay may sariling anggulo—tama sa bahaging nakita niya, pero hindi sakop ang kabuuan."},
+  {t:12, q:"Ano ang natural na ibinubunga ng 'Discrepancies & Dissent' sa pagitan ng mga historical accounts?", o:["Nagpapasimula ito ng scholarly debate","Nagpapahinto ito sa lahat ng pananaliksik","Nagpapatunay na walang kasaysayan ang Pilipinas","Nagiging dahilan para sunugin ang archives"], a:0, e:"Contradictions and ambiguities across accounts naturally spark scholarly debate."},
+  {t:12, q:"Ano ang ibig sabihin ng 'Tracking Shifts Over Time'?", o:["Pagsubaybay kung paano at bakit nagbabago ang mga historical narratives sa paglipas ng panahon","Pagbilang ng oras sa relo","Paglipat ng tirahan ng mga historian","Pagbura sa mga lumang textbook"], a:0, e:"Interpretations evolve; students of history must track how and why narratives change."},
+  {t:12, q:"Paano nakatutulong ang multiperspectivity sa isang estudyante ng kasaysayan?", o:["Nahahasa ang critical thinking sa pagtitimbang ng magkakaibang ebidensya at pananaw","Nagiging madaling maloko ng fake news","Natututong kumampi agad nang walang ebidensya","Naiiwasan ang pagbabasa ng sources"], a:0, e:"Pinatatalas nito ang mapanuring pag-iisip (critical thinking) sa harap ng magkakaibang salaysay."},
+  {t:12, q:"Sa ilalim ng anong kategorya tinalakay ang 'Historical Interpretation & Multiperspectivity'?", o:["Spaces for Conflict & Controversies","Cultural Contact & Borrowed Systems","Psychology Lenses","References"], a:0, e:"Ito ay nasa ilalim ng 'Spaces for Conflict & Controversies'."},
+
+  // Topic 13 (90-98)
+  {t:13, q:"Ano ang napatunayan tungkol sa 'The Code of Kalantiaw'?", o:["Nabunyag ito bilang isang 20th-century historical hoax at hindi totoong pre-colonial law","Ito ang pinakamatandang batas na isinulat ni Jose Rizal","Ito ang konstitusyon ng Malolos","Ito ay isinulat ni Antonio Pigafetta"], a:0, e:"The Code of Kalantiaw was exposed as a 20th-century historical hoax rather than pre-colonial law."},
+  {t:13, q:"Ano ang kontrobersya tungkol sa tulang 'Sa Aking Mga Kabata'?", o:["Authorship debate kung talagang isinulat ito ng batang Jose Rizal","Kung saan itinago ang orihinal na watawat","Kung sino ang pumatay kay Magellan","Kung kailan naganap ang EDSA People Power"], a:0, e:"Authorship debate questioning whether young Jose Rizal truly wrote the poem."},
+  {t:13, q:"Paano naresolba ang kontrobersya sa 'Site of the First Catholic Mass (1521)' (Butuan vs. Limasawa)?", o:["Naresolba pabor sa Limasawa gamit ang primary logs","Naresolba pabor sa Butuan gamit ang social media poll","Napatunayang walang misang naganap noong 1521","Naresolba pabor sa Kawit, Cavite"], a:0, e:"Site of the First Catholic Mass: Butuan vs. Limasawa (1521)—resolved in favor of Limasawa via primary logs."},
+  {t:13, q:"Ano ang pagkakaiba ng Spanish at Filipino accounts tungkol sa '1872 Cavite Mutiny'?", o:["Spanish accounts: malawakang mutiny/conspiracy; Filipino accounts: protesta sa buwis at sapilitang paggawa (labor tax protest)","Spanish accounts: masayang pista; Filipino accounts: kasal","Parehong nagsasabing walang nangyari sa Cavite","Spanish accounts: tungkol sa watawat; Filipino accounts: tungkol sa tula"], a:0, e:"Spanish accounts framed it as a mutiny/conspiracy, while Filipino accounts saw it as a labor tax protest."},
+  {t:13, q:"Ano ang dalawang magkasalungat na lugar na pinagtatalunan sa 'Cry of Rebellion (1896)'?", o:["Pugad Lawin vs. Balintawak","Butuan vs. Limasawa","Mactan vs. Cebu","Kawit vs. Malolos"], a:0, e:"Ang kontrobersya sa eksaktong petsa at lugar ng 1896 Cry ay sa pagitan ng Pugad Lawin vs. Balintawak."},
+  {t:13, q:"Tungkol saan ang kontrobersya sa 'Rizal's Retraction'?", o:["Magkakasalungat na testimonya tungkol sa huling oras ni Rizal at kung binawi niya ang kanyang mga sinulat laban sa simbahan","Kung saan ipinanganak si Jose Rizal","Kung ilang wika ang alam ni Rizal","Kung kailan itinayo ang monumento sa Luneta"], a:0, e:"Conflicting testimonies over Rizal's final hours."},
+  {t:13, q:"Anong aral ang ibinibigay ng pagsubaybay sa mga debate tulad ng Limasawa vs. Butuan at Rizal's retraction?", o:["Pinatatalas nito ang ating critical thinking","Pinatutunayan nito na walang kwenta ang kasaysayan","Itinuturo nito na bawal magbasa ng primary logs","Pinapayagan nito ang pag-imbento ng hoax"], a:0, e:"Tracking how debates change over time sharpens our critical thinking."},
+  {t:13, q:"Alin sa mga sumusunod ang HINDI kabilang sa Key Philippine Historical Controversies na nakalista sa guide?", o:["Code of Kalantiaw","Site of the First Catholic Mass (1521)","1872 Cavite Mutiny","Battle of Waterloo"], a:3, e:"Ang Battle of Waterloo ay European history at hindi kabilang sa listahan ng Philippine controversies."},
+  {t:13, q:"Bakit mahalagang gumamit ng primary logs sa paglutas ng kontrobersya gaya ng Limasawa vs. Butuan?", o:["Dahil nagbibigay ito ng direktang tala mula sa mga mismong nakasaksi noong 1521","Dahil mas maikli itong basahin kaysa komiks","Dahil gawa ito noong 2020","Dahil ito lang ang librong may larawan"], a:0, e:"Ang primary logs (gaya ng tala ni Pigafetta at Albo) ay nagbibigay ng direktang ebidensya mula sa mismong ekspedisyon."},
+
+  // Topic 14 (99-104)
+  {t:14, q:"Bakit sinasabing konektado ang nakaraan at kasalukuyan sa 'Interdisciplinary Lenses on Philippine Society'?", o:["Ang mga problema natin ngayon ay direktang bunga ng mga nakaraang desisyon at pangyayari","Dahil walang pagbabago sa kalendaryo","Dahil pare-pareho ang pangalan ng lahat ng pangulo","Dahil hindi na umuusad ang lipunan"], a:0, e:"Today's problems are direct consequences of past decisions and events."},
+  {t:14, q:"Anong klaseng lapit (approach) ang kailangan sa pagbabasa ng kasaysayan ng Pilipinas ayon sa seksyong ito?", o:["Multi- at inter-disciplinary approach","Single-source approach","Anti-historical approach","Purely fictional approach"], a:0, e:"Reading Philippine history requires a multi- and inter-disciplinary approach."},
+  {t:14, q:"Ano ang kailangang suriin upang maunawaan ang kilos at pag-uugali ng tao (human behavior)?", o:["Kung paano hinuhubog ng kapaligiran (environment) at kasaysayan (history) ang kanilang mga aksyon","Ang kulay ng kanilang mata","Ang brand ng kanilang sapatos","Ang taas ng kanilang bahay"], a:0, e:"Understanding human behavior requires examining how environment and history shape actions."},
+  {t:14, q:"Ano ang pagkakaiba ng multi-disciplinary at inter-disciplinary approach sa pag-aaral ng lipunan?", o:["Pinagsasama at pinag-uugnay nito ang iba't ibang larangan (gaya ng history, sociology, psychology, economics) para masagot ang komplikadong isyu","Inihihiwalay nito ang history sa lahat ng iba pang subject","Gumagamit lang ito ng matematika","Tinatanggal nito ang konteksto ng lipunan"], a:0, e:"Pinagdurugtong nito ang iba't ibang disiplina upang mas malalim na maunawaan ang mga isyung panlipunan."},
+  {t:14, q:"Sa anong pangunahing kategorya nakapaloob ang 'Interdisciplinary Lenses on Philippine Society'?", o:["Social, Political, Economic & Cultural Issues","Foundations of Historical Study","External Criticism","Primary Sources"], a:0, e:"Ito ay nasa ilalim ng 'Social, Political, Economic & Cultural Issues'."},
+  {t:14, q:"Kung sinusuri mo ang ugat ng kahirapan ngayon sa pamamagitan ng pagtingin sa lumang sistema ng lupa at ekonomiya, anong prinsipyo ito?", o:["Connecting Past & Present gamit ang interdisciplinary approach","Positivist isolation","External Criticism","Tertiary Indexing"], a:0, e:"Ipinapakita nito na ang kasalukuyang problema ay bunga ng nakaraang desisyon at nangangailangan ng interdisciplinary lens."},
+
+  // Topic 15 (105-113)
+  {t:15, q:"Ano ang sinusuri ng 'Social Psychology'?", o:["Kung paano naaapektuhan ng pakikisalamuha sa mga grupo at institusyon ang kilos ng indibidwal","Kung paano nagbabago ang klima sa dagat","Kung paano ginagawa ang lumang palayok","Kung paano sumulat ng bibliography"], a:0, e:"Social Psychology: How social interactions within groups and institutions affect individual behavior."},
+  {t:15, q:"Ano ang pokus ng 'Cultural Psychology'?", o:["Kung paano hinuhubog ng mga gawaing pangkultura ang indibidwal—at paano rin aktibong hinuhubog ng indibidwal ang kultura","Kung paano bumoto ang mga tao sa eleksyon","Kung paano magpresyo ng bilihin","Kung paano maghukay ng artifacts"], a:0, e:"Cultural Psychology: How individuals are shaped by cultural practices—and actively shape culture in return."},
+  {t:15, q:"Anong sangay ng psychology ang tumutulong unawain ang pulitika, mga pinuno, at kilos ng mga botante?", o:["Political Psychology","Economic Psychology","External Criticism","Material Culture"], a:0, e:"Political Psychology: Understanding politics, leaders, and voter behavior through psychological perspectives."},
+  {t:15, q:"Ano ang ibig sabihin ng 'Economic Psychology' sa course guide?", o:["Behavioral economics—pagsusuri sa mga pagpiling pang-ekonomiya sa iba't ibang historical at cultural context","Pagbibilang ng barya sa alkansya","Pagsusulat ng tula tungkol sa pera","Pag-aaral ng lumang watawat"], a:0, e:"Economic Psychology: Behavioral economics—analyzing economic choices across historical and cultural contexts."},
+  {t:15, q:"Ano ang kahulugan ng 'Sikolohiyang Pilipino (Filipino Psychology)'?", o:["Pagtuon ng pansin sa mga kaisipang Pilipino sa pamamagitan ng pag-aaral ng konseptong katutubo","Pagkopya sa lahat ng Western psychological tests nang walang pagbabago","Pag-aaral lang sa kasaysayan ng Amerika","Pag-iwas sa sariling kultura"], a:0, e:"Sikolohiyang Pilipino: Pagtuon ng pansin sa mga kaisipang Pilipino sa pamamagitan ng pag-aaral ng konseptong katutubo (centering Filipino thought through indigenous concepts)."},
+  {t:15, q:"Bakit mahalagang gamitin ang Sikolohiyang Pilipino sa paglutas ng mga problema ng bansa?", o:["Tinutulungan tayo nitong unawain kung paano mag-isip at kumilos ang mga Pilipino batay sa sarili nating katutubong konsepto kaysa purong Western models","Pinipigilan nito ang pag-aaral ng kasaysayan","Ginagawa nitong banyaga ang ating wika","Inaalis nito ang mga katutubong pagpapahalaga"], a:0, e:"Using Sikolohiyang Pilipino helps us understand how Filipinos think and act based on our own native concepts rather than purely Western models."},
+  {t:15, q:"Kung pinag-aaralan mo kung bakit bumoboto ang mga mamamayan batay sa utang-na-loob o pakikisama, anong dalawang lente ang nagtatagpo?", o:["Political Psychology at Sikolohiyang Pilipino","External Criticism at Positivism","Material Culture at Tertiary Sources","Annales School at Biology"], a:0, e:"Pinagsasama nito ang pag-aaral sa voter behavior (Political Psychology) at katutubong konsepto gaya ng pakikisama/utang-na-loob (Sikolohiyang Pilipino)."},
+  {t:15, q:"Anong reference sa dulo ng PDF ang sumusuporta sa talakayan tungkol sa kultura at sikolohiya?", o:["Worthy, L., Lavigne, T., & Romero, F. (2020). Culture and psychology.","Antonio Pigafetta (1521)","Emilio Jacinto (1896)","Ambrosio Rianzares Bautista (1898)"], a:0, e:"Nakalista sa references ang Worthy, Lavigne, & Romero (2020), 'Culture and psychology'."},
+  {t:15, q:"Paano nagtutulungan ang history at psychology sa paglutas ng mga isyu ngayon?", o:["Ipinaliliwanag nila pareho ang ugat sa nakaraan at ang takbo ng pag-iisip/pagkilos ng tao sa lipunan","Pinapalitan ng psychology ang lahat ng primary sources","Pinawawalang-bisa nila ang ebidensya","Ginagamit lang ito sa ospital"], a:0, e:"To solve today's social, political, and economic problems, we combine history with psychology."},
+
+  // Topic 16 (114-120)
+  {t:16, q:"Ano ang 'Acculturation'?", o:["Pagbabago sa kultura na dulot ng political conquest at colonial imposition","Pagbabalik sa purong sinaunang pamumuhay nang walang impluwensya","Pagtatayo ng mga bagong museo","Pagbabasa ng encyclopedia"], a:0, e:"Acculturation: Cultural change driven by political conquest and colonial imposition."},
+  {t:16, q:"Ano ang pagkakaiba ng 'Amalgamation' sa tuluyang pagbura ng isang kultura?", o:["Ang Amalgamation ay paghahalo (blending) ng magkakaibang kultura sa halip na burahin ng isang grupo ang kabila","Ang Amalgamation ay sapilitang pagpapaalis sa lahat ng katutubo","Ang Amalgamation ay pagbabawal sa anumang sining","Wala itong kinalaman sa kultura"], a:0, e:"Amalgamation: Blending of distinct cultures rather than one group eliminating another."},
+  {t:16, q:"Ano ang 'Cultural Assimilation'?", o:["Unti-unting paghalo at pagka-absorb ng isang grupo sa kultura ng iba","Paghihiwalay ng dalawang bansa sa pamamagitan ng pader","Pag-iwas sa anumang pakikipag-ugnayan","Pagsusuri sa tinta ng dokumento"], a:0, e:"Cultural Assimilation: One group gradually mixing and absorbing itself into another."},
+  {t:16, q:"Ano ang tinutukoy ng 'Borrowed Institutions' sa kasaysayan ng Pilipinas?", o:["Ang mga legal, political, at economic institutions natin ay nagmula sa ibang bansa at nabuo sa banyagang konteksto","Mga librong hiniram sa library ng ibang paaralan","Mga katutubong barangay bago dumating ang Espanyol","Mga lumang palayok na ipinahiram sa museo"], a:0, e:"Borrowed Institutions: Philippine legal, political, and economic institutions originated abroad and evolved in foreign contexts."},
+  {t:16, q:"Aling reference sa PDF ang tumatalakay sa intercultural competence para sa global learners?", o:["McWebb, C., Lopez-Rocha, S., & Arevalo-Guerrero, E.","Candelaria & Alphora","Jarrige, F.","Munz, P."], a:0, e:"McWebb, Lopez-Rocha, & Arevalo-Guerrero, 'Advancing intercultural competence for global learners'."},
+  {t:16, q:"Kapag ang isang banyagang sistema ng korte at kongreso ay dinala sa Pilipinas mula sa mga kolonisador, halimbawa ito ng ano?", o:["Borrowed Institutions","Oral Traditions","Material Culture","Tertiary Sources"], a:0, e:"Ang sistema ng batas at pamahalaan na galing sa kolonisador ay halimbawa ng Borrowed Institutions."},
+  {t:16, q:"Sa ilalim ng anong kategorya tinalakay ang Acculturation, Amalgamation, at Assimilation?", o:["Structural & Cultural Dynamics","Historiography & Schools of Thought","Historical Methodology","Conclusion"], a:0, e:"Nasa ilalim ito ng 'Structural & Cultural Dynamics: Cultural Contact, Syncretism & Borrowed Institutions'."},
+
+  // Topic 17 (121-128)
+  {t:17, q:"Ano ang ibig sabihin ng 'Syncretism'?", o:["Pagkakasundo o paghahalo ng katutubong tradisyon sa mga banyaga o modernong sistema","Pagtanggi sa lahat ng makabagong teknolohiya","Pagbura sa lahat ng katutubong paniniwala","Pag-aaral ng mga bituin"], a:0, e:"Syncretism: Reconciling indigenous traditions with foreign or modern systems (seen in religion and the Philippine Constitution)."},
+  {t:17, q:"Saan makikita ang syncretism sa Pilipinas ayon sa course guide?", o:["Sa relihiyon at sa Philippine Constitution","Sa mga lumang barya lang","Sa mga recipe ng pagkain lang","Sa astronomiya"], a:0, e:"Binanggit sa guide na makikita ito sa religion at sa Philippine Constitution."},
+  {t:17, q:"Ano ang nangyayari sa 'Distortion of Rules' kapag binago ang hiniram na sistema mula sa orihinal nitong anyo?", o:["Lumilitaw ang mga puwang o butas (gaps emerge)","Nagiging perpekto ang pagpapatupad ng batas","Nawawala ang lahat ng krimen","Hindi na kailangan ng gobyerno"], a:0, e:"Distortion of Rules: When borrowed systems are altered from their original form, gaps emerge."},
+  {t:17, q:"Paano nagdudulot ng 'Vulnerability to Corruption' ang cultural mismatches sa hiniram na sistema?", o:["Sinasamantala ng powerful elites ang mga butas at hindi pagkakatugma upang lusutan ang batas","Tinutulungan nito ang mahihirap na makakuha ng libreng lupa agad","Pinipigilan nito ang pang-aabuso sa kapangyarihan","Ginagawa nitong pantay-pantay ang lahat"], a:0, e:"Powerful elites exploit cultural mismatches to circumvent laws—evident in Philippine agrarian reform and taxation history."},
+  {t:17, q:"Sa anong dalawang larangan ng kasaysayan ng Pilipinas kitang-kita ang paglusot sa batas dahil sa institutional loopholes?", o:["Philippine agrarian reform at taxation history","Sports at entertainment","Weather forecasting at mining","Music at dance"], a:0, e:"Malinaw na binanggit sa guide: 'evident in Philippine agrarian reform and taxation history'."},
+  {t:17, q:"Bakit nahihirapan minsan ang mga hiniram na batas sa Pilipinas na gumana nang eksakto gaya sa bansang pinagmulan nito?", o:["Dahil hinahalo ito sa lokal na nakasanayan at binabago ang orihinal na anyo, kaya nagkakaroon ng gaps na nagagamit sa korapsyon","Dahil walang marunong magbasa ng batas","Dahil nakasulat ito sa hieroglyphics","Dahil walang korte sa bansa"], a:0, e:"Altering borrowed systems from their original form creates gaps that powerful individuals exploit to circumvent laws."},
+  {t:17, q:"Ang paghahalo ng katutubong paniniwala sa mga ritwal ng Katolisismo ay klasikal na halimbawa ng ano?", o:["Syncretism","Positivism","External Criticism","Tertiary Indexing"], a:0, e:"Ang pagtatagpo at paghahalo ng indigenous traditions at foreign religion ay syncretism."},
+  {t:17, q:"Ano ang epekto kapag ginamit ng elites ang institutional loopholes sa agrarian reform?", o:["Naiiwasan nila ang tunay na pamamahagi ng lupa sa mga magsasaka","Mas mabilis na umuunlad ang mga magsasaka","Bumababa ang presyo ng bigas","Nawawala ang korapsyon"], a:0, e:"Nagagamit ang mga butas sa batas para makaiwas sa repormang agraryo at tamang pagbubuwis."},
+
+  // Topic 18 (129-136)
+  {t:18, q:"Bakit gumagamit ng 'Critical Sociological Lens' ang mga historian sa pagsusuri ng lipunan?", o:["Dahil ang banyagang political at economic systems ay madalas hindi akma sa lokal na realidad, kaya sinusuri kung sino ang may hawak ng kapangyarihan (leverage)","Para makagawa ng horoscope","Para purihin ang lahat ng may-ari ng lupa","Para iwasan ang usapin ng kapangyarihan"], a:0, e:"Foreign political and economic systems often fail to fit local realities. Historians apply sociological concepts to examine who holds leverage in society."},
+  {t:18, q:"Alin sa mga sumusunod ang UNANG tanong sa 'Five Questions to Analyze Power & Society'?", o:["Who controls the production of knowledge?","Who won the basketball game?","Where is the nearest museum?","When was the paper invented?"], a:0, e:"Question 1: Who controls the production of knowledge?"},
+  {t:18, q:"Alin sa mga sumusunod ang IKALAWANG tanong sa Five Questions to Analyze Power & Society?", o:["Who controls the system of economic production?","Who wrote the poem?","What is the capital of Spain?","How old is the artifact?"], a:0, e:"Question 2: Who controls the system of economic production?"},
+  {t:18, q:"Alin ang IKATLO at IKAAPAT na tanong sa Five Questions to Analyze Power & Society?", o:["Whose interest is being protected and advanced? at Who benefits most from the system?","Who is the tallest leader? at Where do they live?","What is primary source? at What is secondary source?","When is National Heritage Month? at Who celebrates it?"], a:0, e:"Question 3: Whose interest is being protected and advanced? Question 4: Who benefits most from the system?"},
+  {t:18, q:"Ano ang IKALIMANG tanong sa Five Questions to Analyze Power & Society?", o:["Who holds more power?","Who is the youngest student?","What is the color of the flag?","How many pages are in the book?"], a:0, e:"Question 5: Who holds more power?"},
+  {t:18, q:"Sa anong mga kasalukuyang isyu binanggit na maaaring gamitin ang limang sociological questions na ito?", o:["Land ownership, media, o legislation","Pagluluto ng adobo","Pagpili ng kulay ng damit","Paglalaro ng chess"], a:0, e:"Whenever we examine a current issue—whether it's land ownership, media, or legislation—these five sociological questions expose who holds power."},
+  {t:18, q:"Sino ang sociologist sa references na sumulat ng 'The Promise of the Sociological Imagination' (1959)?", o:["C. Wright Mills","Antonio Pigafetta","Emilio Jacinto","Ambeth Ocampo"], a:0, e:"Si C. Wright Mills (1959) ang may-akda ng 'The promise of the sociological imagination' na nasa references."},
+  {t:18, q:"Ano ang pangunahing ibinubunyag ng limang sociological questions kapag inilapat sa isang batas o polisiya?", o:["Kung sino ang tunay na may hawak ng kapangyarihan at sino ang pinak nakikinabang sa sistema","Kung magkano ang papel na ginamit sa pag-imprenta ng batas","Kung sino ang nagdisenyo ng logo ng ahensya","Kung ilang salita ang nasa batas"], a:0, e:"These five questions expose who holds power and who truly benefits from the system."},
+
+  // Topic 19 (137-143)
+  {t:19, q:"Ano ang papel ng mga estudyante sa seksyong 'From Classroom to Community: Doing History'?", o:["Agents of Social Change—aktibong kalahok sa paghubog ng lipunan at pagdodokumento ng nakaraan at kasalukuyan","Passive spectators na nakikinig lang at walang ginagawa","Tagapagtago ng mga lumang dokumento","Tagapagkalat ng tsismis"], a:0, e:"Students are active participants—not passive spectators—in shaping society."},
+  {t:19, q:"Anong mga kasanayan sa kasaysayan (Historical Skills) ang dapat ilapat ng estudyante sa civic life?", o:["Source criticism, multiperspectivity, at evidence-based reasoning","Pagkabisa nang walang pag-unawa","Pagkampi sa fake news","Pagbura sa mga archival records"], a:0, e:"Apply Historical Skills: Use source criticism, multiperspectivity, and evidence-based reasoning in civic life."},
+  {t:19, q:"Paano maisasagawa ng estudyante ang 'Biographies & Oral History' sa komunidad?", o:["Mag-record ng life histories ng mga kapamilya, matatanda (elders), at local community builders","Mag-imbento ng talambuhay ng kathang-isip na bayani","Kopyahin lang ang Wikipedia","Iwasang makipag-usap sa matatanda"], a:0, e:"Biographies & Oral History: Record life histories of family members, elders, and local community builders."},
+  {t:19, q:"Kailan ipinagdiriwang ang 'National Heritage Month' sa Pilipinas ayon sa guide?", o:["Tuwing Mayo (May)","Tuwing Enero (January)","Tuwing Oktubre (October)","Tuwing Disyembre (December)"], a:0, e:"National Heritage Month (May): Engage with museums, heritage sites, and cultural preservation every May."},
+  {t:19, q:"Alin sa mga sumusunod ang kabilang sa 'Practical Ways to Practice History'?", o:["Online & Digital Research, Library & Archival Research, Biographies & Oral History, at National Heritage Month","Pagbebenta ng lumang libro","Pagsira sa heritage sites","Pag-iwas sa mga museo"], a:0, e:"Ang apat na praktikal na paraan ay Online/Digital Research, Library/Archival Research, Biographies/Oral History, at National Heritage Month."},
+  {t:19, q:"Kailangan bang maging professional historian muna bago makapag-ambag sa kasaysayan ng bayan?", o:["Hindi—kahit estudyante ay maaaring mag-interview ng elders, bumisita sa archives, at makilahok sa heritage preservation","Oo, bawal magsaliksik ang hindi historian","Oo, kailangan munang maging senador","Hindi, basta manghula lang ng kwento"], a:0, e:"You don't need to be a professional historian to do history."},
+  {t:19, q:"Ano ang halimbawa ng 'Online & Digital Research' sa praktikal na pagsasagawa ng history?", o:["Pagbe-verify sa digital archives, digitized newspapers, at credible scholarly repositories","Pagbabasa ng anonymous memes nang walang fact-check","Pag-share ng unverified posts","Pagbura ng digital records"], a:0, e:"Verify digital archives, digitized newspapers, and credible scholarly repositories."},
+
+  // Topic 20 (144-150)
+  {t:20, q:"Ayon kay Ambeth Ocampo (2022), bakit nauulit ang kasaysayan?", o:["Dahil hindi natin ito alam o binabalewala natin—wala namang sariling isip ang history para kusa itong umulit","Dahil may sariling utak ang kasaysayan na nagpaparusa sa tao","Dahil nakatakda na ang lahat at hindi na mababago","Dahil bawal mag-aral ng nakaraan"], a:0, e:"Ambeth Ocampo (2022): 'History cannot repeat itself because it has no mind of its own... Rather, it is we who repeat history because we don't know it, or ignore it at our peril.'"},
+  {t:20, q:"Ano ang pananaw ni Ambeth Ocampo (2022) tungkol sa damdaming dala ng pag-aaral ng history?", o:["History is about hope, not despair","History is purely about despair","History is useless for the youth","History is just entertainment"], a:0, e:"'...history is about hope, not despair.'"},
+  {t:20, q:"Ano ang sikat na pahayag ni Mark Twain na binanggit sa Conclusion?", o:["History doesn't repeat itself, but it often rhymes.","No document, no history.","I enter the future with a memory of the past.","History is written by machines."], a:0, e:"Mark Twain: 'History doesn't repeat itself, but it often rhymes.'—ang pagkilala sa patterns ang pumuputol sa cycle of injustice."},
+  {t:20, q:"Sino ang nagsabi ng: 'When education is not liberating, the dream of the oppressed is to become the oppressor'?", o:["Paulo Freire (Critical Pedagogy)","Antonio Pigafetta","Ambrosio Rianzares Bautista","Alfred McCoy"], a:0, e:"Si Paulo Freire (Critical Pedagogy) ang nagsabi nito, na ka-linya ng tanong ni Simoun sa El Filibusterismo."},
+  {t:20, q:"Kaninong linya sa nobela ni Rizal ang inihalintulad sa pahayag ni Paulo Freire?", o:["Simoun ('Why independence, if the slaves of today will be the tyrants of tomorrow?')","Padre Damaso","Crisostomo Ibarra sa unang kabanata","Kapitan Tiago"], a:0, e:"Echoing Simoun: 'Why independence, if the slaves of today will be the tyrants of tomorrow?'"},
+  {t:20, q:"Ano ang ibig sabihin ng authentic historical quotation ni Dr. Jose Rizal na 'Con el recuerdo del pasado, entro en el porvenir'?", o:["Pumapasok ako sa kinabukasan nang may alaala ng nakaraan (I enter the future with a memory of the past)","Kalimutan ang nakaraan upang makausad","Walang halaga ang kasaysayan sa hinaharap","Ang nakaraan ay kulungan ng bayan"], a:0, e:"'Con el recuerdo del pasado, entro en el porvenir.' (I enter the future with a memory of the past.)"},
+  {t:20, q:"Ano ang pinakabuod na mensahe ng Conclusion & Liberating Education?", o:["Hindi tayo ikinukulong ng nakaraan; kapag ang edukasyon ay tunay na nagpapalaya, ang kaalaman sa pinagmulan natin ang nagbibigay-lakas upang makabuo ng mas patas na kinabukasan","Ang kasaysayan ay pabigat lang sa mga estudyante","Wala nang magagawa ang kabataan sa sistema ng lipunan","Dapat kalimutan na ang lahat ng primary sources"], a:0, e:"History does not trap us; when education is truly liberating, knowing where we came from empowers us to build a fairer future."}
+];
+
+let activeTopicFilter = "ALL";
+let quizOrder = QUESTIONS.map((_, idx) => idx);
+let userAnswers = {};
+
+function switchTab(tab) {
+  document.getElementById("revSection").classList.toggle("hidden", tab !== "rev");
+  document.getElementById("quizSection").classList.toggle("hidden", tab !== "quiz");
+  document.getElementById("tabRev").classList.toggle("active", tab === "rev");
+  document.getElementById("tabQuiz").classList.toggle("active", tab === "quiz");
+}
+
+function buildPillsAndDropdown() {
+  const pillBar = document.getElementById("topicPills");
+  const select = document.getElementById("quizTopicFilter");
+
+  const allPill = document.createElement("button");
+  allPill.className = "pill active";
+  allPill.textContent = "All (21)";
+  allPill.onclick = () => { activeTopicFilter = "ALL"; renderTopics(); };
+  pillBar.appendChild(allPill);
+
+  TOPICS.forEach(t => {
+    const p = document.createElement("button");
+    p.className = "pill";
+    p.dataset.id = t.id;
+    p.textContent = `${t.id}. ${t.title.split(":")[0].slice(0, 24)}`;
+    p.onclick = () => { activeTopicFilter = t.id; renderTopics(); };
+    pillBar.appendChild(p);
+
+    const opt = document.createElement("option");
+    opt.value = t.id;
+    opt.textContent = `Topic ${t.id}: ${t.title}`;
+    select.appendChild(opt);
+  });
+}
+
+function renderTopics() {
+  const q = document.getElementById("revSearch").value.trim().toLowerCase();
+  document.querySelectorAll(".pill").forEach(p => {
+    const pid = p.dataset.id ? Number(p.dataset.id) : "ALL";
+    p.classList.toggle("active", pid === activeTopicFilter);
+  });
+
+  const container = document.getElementById("topicsContainer");
+  container.innerHTML = "";
+
+  const filtered = TOPICS.filter(t => {
+    if (activeTopicFilter !== "ALL" && t.id !== activeTopicFilter) return false;
+    if (!q) return true;
+    const blob = [t.tag, t.title, t.intro, ...t.bullets, t.takeaway].join(" ").toLowerCase();
+    return blob.includes(q);
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="topic-card"><p>Walang nahanap na topic para sa "<strong>${q}</strong>". I-click ang Reset para makita ulit lahat.</p></div>`;
+    return;
+  }
+
+  filtered.forEach(t => {
+    const card = document.createElement("article");
+    card.className = "topic-card";
+    card.innerHTML = `
+      <span class="topic-badge">${t.tag}</span>
+      <h2>${t.id}. ${t.title}</h2>
+      <p>${t.intro}</p>
+      <ul>${t.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+      <div class="takeaway">${t.takeaway}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function updateScoreBar() {
+  const keys = Object.keys(userAnswers);
+  let score = 0;
+  keys.forEach(k => {
+    if (userAnswers[k] === QUESTIONS[k].a) score++;
+  });
+  document.getElementById("scoreNum").textContent = score;
+  document.getElementById("answeredNum").textContent = keys.length;
+}
+
+function renderQuiz() {
+  const topicVal = document.getElementById("quizTopicFilter").value;
+  const modeVal = document.getElementById("quizModeFilter").value;
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+
+  let count = 0;
+  quizOrder.forEach((origIdx, displayIdx) => {
+    const item = QUESTIONS[origIdx];
+    const chosen = userAnswers[origIdx];
+
+    if (topicVal !== "ALL" && item.t !== Number(topicVal)) return;
+    if (modeVal === "UNANSWERED" && chosen !== undefined) return;
+    if (modeVal === "WRONG" && (chosen === undefined || chosen === item.a)) return;
+
+    count++;
+    const card = document.createElement("div");
+    card.className = "q-card";
+
+    const topicObj = TOPICS.find(x => x.id === item.t);
+    const meta = document.createElement("div");
+    meta.className = "q-meta";
+    meta.innerHTML = `<span>Item #${origIdx + 1}</span><span>Topic ${item.t}: ${topicObj ? topicObj.title.slice(0, 32) : ""}</span>`;
+    card.appendChild(meta);
+
+    const qText = document.createElement("div");
+    qText.className = "q-text";
+    qText.textContent = `${count}. ${item.q}`;
+    card.appendChild(qText);
+
+    const letters = ["A", "B", "C", "D"];
+    item.o.forEach((optText, optIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = `${letters[optIdx]}. ${optText}`;
+      if (chosen !== undefined) {
+        btn.disabled = true;
+        if (optIdx === item.a) btn.classList.add("correct");
+        else if (optIdx === chosen) btn.classList.add("wrong");
+      } else {
+        btn.onclick = () => {
+          userAnswers[origIdx] = optIdx;
+          updateScoreBar();
+          renderQuiz();
+        };
+      }
+      card.appendChild(btn);
+    });
+
+    const rat = document.createElement("div");
+    rat.className = "rationale" + (chosen !== undefined ? " show" : "");
+    if (chosen !== undefined) {
+      const status = chosen === item.a ? "Tama!" : `Mali (Tamang sagot: ${letters[item.a]}).`;
+      rat.innerHTML = `<strong>${status}</strong> ${item.e}`;
+    }
+    card.appendChild(rat);
+    container.appendChild(card);
+  });
+
+  if (!count) {
+    container.innerHTML = `<div class="q-card"><p>Walang items na tumugma sa napiling filter.</p></div>`;
+  }
+}
+
+function shuffleQuestions() {
+  for (let i = quizOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [quizOrder[i], quizOrder[j]] = [quizOrder[j], quizOrder[i]];
+  }
+  renderQuiz();
+}
+
+function resetQuiz() {
+  userAnswers = {};
+  quizOrder = QUESTIONS.map((_, idx) => idx);
+  updateScoreBar();
+  renderQuiz();
+}
+
+buildPillsAndDropdown();
+renderTopics();
+renderQuiz();
+</script>
+</body>
+</html>
